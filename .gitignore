@@ -4,3 +4,4 @@ test.sh
 nvim
 .idea
 spell/
+.claude/settings.local.json
