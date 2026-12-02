@@ -355,6 +355,17 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
   if vim.v.shell_error ~= 0 then
     error('Error cloning lazy.nvim:\n' .. out)
   end
+
+  -- `stable` moves, and lazy.nvim cannot restore itself, so a fresh install would drift from
+  -- lazy-lock.json (and dirty it). Check out the pinned commit; keep `stable` if there is none.
+  local lockfile = vim.fn.stdpath 'config' .. '/lazy-lock.json'
+  local read_ok, lock = pcall(function()
+    return vim.json.decode(table.concat(vim.fn.readfile(lockfile), '\n'))
+  end)
+  local pinned = read_ok and lock['lazy.nvim'] and lock['lazy.nvim'].commit
+  if pinned then
+    vim.fn.system { 'git', '-C', lazypath, 'checkout', '--quiet', pinned }
+  end
 end ---@diagnostic disable-next-line: undefined-field
 vim.opt.rtp:prepend(lazypath)
 
