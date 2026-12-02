@@ -2,8 +2,9 @@ local M = {}
 
 -- nvim-treesitter `main` only installs parsers and queries; Neovim does the
 -- highlighting and indent, started per buffer in the FileType autocmd below.
--- go/rust/python are needed by the neotest adapters and the LSP setup.
-M.parsers = { 'bash', 'c', 'diff', 'go', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'python', 'query', 'rust', 'vim', 'vimdoc' }
+-- go/rust/python are needed by the neotest adapters and the LSP setup;
+-- gomod/gowork/gotmpl cover the filetypes gopls attaches to.
+M.parsers = { 'bash', 'c', 'diff', 'go', 'gomod', 'gotmpl', 'gowork', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'python', 'query', 'rust', 'vim', 'vimdoc' }
 
 function M.setup()
   local ts = require 'nvim-treesitter'

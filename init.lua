@@ -330,6 +330,11 @@ vim.api.nvim_create_autocmd({ 'BufWinEnter', 'WinEnter' }, {
   end,
 })
 
+-- Neovim has no built-in detection for Go templates; gopls and treesitter both expect `gotmpl`.
+vim.filetype.add {
+  extension = { gotmpl = 'gotmpl' },
+}
+
 -- Check for external file changes and reload buffers
 -- Triggers when you return to Neovim, switch buffers, or close a terminal
 --  See `:help autoread` and `:help checktime`
