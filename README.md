@@ -1,6 +1,6 @@
 # kickstart.nvimA
 
-IMPORTANT:  Tested on neovim 0.12.3
+IMPORTANT:  Tested on neovim 0.12.7
 
 
 PROBLEM: install fd for checkhealth
