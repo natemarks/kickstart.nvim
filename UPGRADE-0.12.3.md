@@ -16,7 +16,7 @@ Upgrading from 0.11.6 to 0.12.3 is a minor version bump with excellent backward 
 
 ### 3. Go Language Support
 - **File**: `lua/custom/plugins/treesitter/config.lua`
-- **Change**: Added `go`, `gomod`, `gowork`, `gotmpl` treesitter parsers
+- **Change**: Added `gomod`, `gowork`, `gotmpl` to the treesitter `M.parsers` list (`go` and `rust` are already installed there)
 - **Benefit**: Fixes checkhealth warnings for Go template and workspace support
 
 ### 4. Rust Inlay Hints

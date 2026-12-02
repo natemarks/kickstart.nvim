@@ -84,6 +84,9 @@ I hope you enjoy your Neovim journey,
 P.S. You can delete this when you're done too. It's your config now! :)
 --]]
 
+-- Disable verbose debug logging to prevent huge log files
+vim.env.NVIM_LOG_LEVEL = 'WARN'
+
 -- Set <space> as the leader key
 -- See `:help mapleader`
 --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
@@ -303,19 +306,25 @@ end, { desc = 'Open cwd [S]cratch (if exists)' })
 
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
---  See `:help vim.highlight.on_yank()`
+--  See `:help vim.hl.on_yank()`
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.on_yank()
   end,
 })
 
 vim.api.nvim_create_autocmd({ 'BufWinEnter', 'WinEnter' }, {
-  desc = 'Keep English spellchecking enabled',
+  desc = 'Keep English spellchecking enabled in file buffers',
   group = vim.api.nvim_create_augroup('kickstart-force-english-spell', { clear = true }),
-  callback = function()
+  callback = function(args)
+    -- special buffers (neo-tree, telescope, help, quickfix, terminal) set buftype;
+    -- spell-checking their file names and UI text only adds red underlines
+    if vim.bo[args.buf].buftype ~= '' then
+      vim.opt_local.spell = false
+      return
+    end
     vim.opt_local.spell = true
     vim.opt_local.spelllang = { 'en_us' }
   end,
@@ -470,8 +479,8 @@ require('lazy').setup({
     'neovim/nvim-lspconfig',
     dependencies = {
       -- Automatically install LSPs and related tools to stdpath for Neovim
-      { 'williamboman/mason.nvim', config = true }, -- NOTE: Must be loaded before dependants
-      'williamboman/mason-lspconfig.nvim',
+      { 'mason-org/mason.nvim', config = true }, -- NOTE: Must be loaded before dependants
+      'mason-org/mason-lspconfig.nvim',
       'WhoIsSethDaniel/mason-tool-installer.nvim',
 
       -- Useful status updates for LSP.

@@ -20,8 +20,8 @@ local check_version = function()
 end
 
 local check_external_reqs = function()
-  -- Basic utils: `git`, `make`, `unzip`
-  for _, exe in ipairs { 'git', 'make', 'unzip', 'rg' } do
+  -- Basic utils, plus tree-sitter + cc (nvim-treesitter parsers) and node (pyright)
+  for _, exe in ipairs { 'git', 'make', 'unzip', 'rg', 'tree-sitter', 'cc', 'node' } do
     local is_executable = vim.fn.executable(exe) == 1
     if is_executable then
       vim.health.ok(string.format("Found executable: '%s'", exe))
