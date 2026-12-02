@@ -25,7 +25,7 @@ checkout: ## checkout branch to config without touching cache
 restore: ## restore original config and share
 	bash scripts/restore.sh
 
-deploy: ## restore original config and share
+deploy: ## replace config and share with a fresh clone (asks first; FORCE=1 skips the guards)
 	bash scripts/deploy.sh $(BRANCH)
 
 test-nvim: ## run nvim with this project's init.lua/runtimepath
