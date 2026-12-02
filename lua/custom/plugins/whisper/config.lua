@@ -13,23 +13,23 @@ function M.setup()
     -- model_path = vim.fn.expand('~/whisper.cpp/models/ggml-small.en.bin'),
 
     -- Whisper processing parameters
-    step_ms = 5000, -- Process audio every 5 seconds
-    length_ms = 30000, -- Keep 30 seconds of audio in buffer (critical for non-streaming!)
+    -- whisper-stream writes one line per step, and each line re-transcribes the whole
+    -- sliding window. With step_ms < length_ms the windows overlap, so lines repeat each
+    -- other and older audio falls out of the window. Keeping step_ms == length_ms makes
+    -- every line a distinct chunk, so nothing is duplicated or lost between lines.
+    -- Tradeoff: speech after the last chunk boundary is dropped when recording stops;
+    -- lower both values together (e.g. 5000) to lose less.
+    step_ms = 8000, -- Transcribe a new chunk every 8 seconds
+    length_ms = 8000, -- Must equal step_ms (no overlap between chunks)
     vad_thold = 0.6, -- Voice activity detection threshold (0.0-1.0)
     language = 'en',
     threads = 4,
 
-    -- ALTERNATIVE 2: Non-streaming mode (current configuration)
-    -- Speak everything, then text appears all at once when you stop recording
-    -- This avoids duplication issues with whisper-stream's cumulative output
-    enable_streaming = false,
+    -- Streaming mode: insert each new line as it appears. Non-streaming mode only
+    -- inserts the LAST line of the output file, which is just the final chunk.
+    enable_streaming = true,
+    poll_interval_ms = 4000, -- How often to check for new lines
     filter_markers = true, -- Remove [BLANK_AUDIO], (beeping), etc.
-
-    -- ALTERNATIVE 1: Automatic timer-based insertion (NOT recommended - causes duplication)
-    -- whisper-stream writes cumulative output, causing text to duplicate with polling
-    -- To use Alternative 1 (at your own risk):
-    -- enable_streaming = true,
-    -- poll_interval_ms = 5000,
   }
 
   -- Override: Prevent trigger key insertion in insert mode
