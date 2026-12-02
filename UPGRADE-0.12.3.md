@@ -24,6 +24,12 @@ Upgrading from 0.11.6 to 0.12.3 is a minor version bump with excellent backward 
 - **Change**: Enabled inlay hints for inline type information
 - **Benefit**: See type annotations directly in your code
 
+### 5. Go Template Filetype
+- **File**: `init.lua` (next to the basic autocommands)
+- **Change**: `vim.filetype.add { extension = { gotmpl = 'gotmpl' } }`
+- **Why**: `:checkhealth vim.lsp` warned `Unknown filetype 'gotmpl'` because the stock gopls config lists it but Neovim does not detect it
+- **Usage**: `*.gotmpl` files now get the `gotmpl` filetype (gopls attaches, treesitter highlights). Other extensions such as `.tmpl` are not mapped; add them to the same table if needed
+
 ## Major Features Available in 0.12.3
 
 ### 1. Native Snippet Support (`vim.snippet`) ⭐
