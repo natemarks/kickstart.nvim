@@ -213,6 +213,18 @@ When a Telescope picker is open, use these keys on selected items:
 
 See `WHISPER_WORKFLOWS.md` for details and alternative configurations.
 
+## Ontology: hali (`<leader>o`)
+
+Read-only finder over the local `hali` file ontology (plugin: `natemarks/hali`; needs the `hali` CLI on `$PATH`, check with `:checkhealth hali`).
+
+| Key | Mode | What it does |
+| --- | --- | --- |
+| `<leader>of` | Normal | Find Resources (`:Hali find`); previews file text or metadata card. |
+| `<leader>oc` | Normal | Browse the Concept tree, then the Resources of the chosen Concept (`:Hali concepts`). |
+| `<leader>ot` | Normal | Browse the Type tree, then the Resources of the chosen Type (`:Hali types`). |
+| `<leader>or` | Normal | Resources related to the current buffer's (`:Hali related`). |
+| `<leader>oi` | Normal | Metadata card for the current buffer in a float (`:Hali info`). |
+
 ## External Git UI
 
 | Key | Mode | What it does |
