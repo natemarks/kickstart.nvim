@@ -6,7 +6,6 @@ return {
     version = '*',
     cmd = 'Hali',
     keys = {
-      { '<leader>o', group = '[O]ntology' },
       { '<leader>of', '<cmd>Hali find<CR>', desc = '[O]ntology [F]ind' },
       { '<leader>oc', '<cmd>Hali concepts<CR>', desc = '[O]ntology [C]oncepts' },
       { '<leader>ot', '<cmd>Hali types<CR>', desc = '[O]ntology [T]ypes' },
