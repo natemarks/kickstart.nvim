@@ -12,7 +12,7 @@ help: ## Show this help.
 
 shellcheck: ## use black to format python files
 	( \
-       git ls-files 'scripts/*.sh' |  xargs shellcheck --format=gcc; \
+       git ls-files 'scripts/*.sh' |  xargs shellcheck -x --format=gcc; \
     )
 
 stylus: ## run stylua formatter
